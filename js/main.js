@@ -1,60 +1,82 @@
 (() => {
-  const p = window.PROFILE || {};
+  const site = window.SITE;
   const $ = (id) => document.getElementById(id);
-  const safe = (value, fallback = "") => value || fallback;
-  const setText = (id, value) => { if ($(id)) $(id).textContent = value; };
-
-  document.title = `${safe(p.displayName, "Profile")} — ${safe(p.siteName, "Personal Space")}`;
-  setText("siteWordmark", `✦ ${safe(p.siteName, "PERSONAL SPACE")}`);
-  setText("displayName", safe(p.displayName, "Your name"));
-  setText("handle", safe(p.handle, "@username"));
-  setText("role", safe(p.role));
-  setText("bio", safe(p.bio));
-  setText("locationText", safe(p.location, "Earth"));
-  setText("viewCount", safe(p.visits, "—"));
-  setText("likeCount", safe(p.likes, "—"));
-  setText("footerName", safe(p.displayName, "You"));
-  setText("year", new Date().getFullYear());
-  $("avatar").src = safe(p.avatar, "assets/images/avatar-placeholder.svg");
-  $("contactLink").href = safe(p.contactUrl, "https://github.com/");
-  if (p.banner) $("coverImage").style.backgroundImage = `url("${p.banner}")`;
-
-  const render = (id, items, template) => {
-    const node = $(id);
-    if (!node) return;
-    node.innerHTML = (items || []).map(template).join("");
+  const el = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
   };
-  render("badges", p.badges, item => `<span class="badge">${item}</span>`);
-  render("communities", p.communities, item => `<a class="community-card" href="${item.url || "#"}" ${item.url && item.url !== "#" ? 'target="_blank" rel="noreferrer"' : ""}><span class="community-icon">${item.icon || "✦"}</span><span class="community-copy"><h3>${item.name}</h3><p>${item.description || ""}</p></span><span class="community-tag">${item.tag || "COMMUNITY"}</span></a>`);
-  render("setup", p.setup, item => `<div class="setup-item"><span class="setup-label">${item[0]}</span><span class="setup-value">${item[1]}</span></div>`);
-  render("projects", p.projects, item => `<a class="project-card" href="${item.url || "#"}" target="_blank" rel="noreferrer"><div class="project-top"><span class="project-symbol">${item.symbol || "◇"}</span><span class="project-arrow">↗</span></div><h3>${item.name}</h3><p>${item.description || ""}</p><span class="project-type">${item.type || "PROJECT"}</span></a>`);
-  render("socials", p.socials, item => `<a class="social-link" href="${item.url}" target="_blank" rel="noreferrer"><span class="social-icon">${item.label || "↗"}</span>${item.name}</a>`);
-
-  const audio = $("audioPlayer");
-  const toggle = $("musicToggle");
-  const track = p.music || {};
-  setText("trackTitle", track.title || "Nothing playing");
-  setText("trackArtist", track.artist || "Add a track in js/config.js");
-  if (track.file) audio.src = track.file;
-  else { toggle.disabled = true; toggle.style.opacity = ".4"; }
-
-  const play = async () => {
-    if (!audio.src) return;
-    try { await audio.play(); toggle.textContent = "Ⅱ"; setText("musicState", "NOW PLAYING"); }
-    catch { setText("musicState", "PLAYBACK UNAVAILABLE"); }
+  const link = (text, url) => {
+    const a = el("a", text);
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
   };
-  toggle.addEventListener("click", () => {
-    if (audio.paused) play();
-    else { audio.pause(); toggle.textContent = "▶"; setText("musicState", "PAUSED"); }
+
+  if (site.fadeIn) $("main").classList.add("fade");
+  for (const key of ["name", "subtitle", "status", "bio"]) $(key).textContent = site[key];
+
+  const avatar = $("avatar");
+  const fallback = () => avatar.replaceWith("出"); // shown if the image is missing
+  avatar.addEventListener("error", fallback);
+  if (avatar.complete && !avatar.naturalWidth) fallback();
+  avatar.src = site.avatar;
+
+  $("aboutText").append(...site.about.map((text) => el("p", text)));
+
+  const row = ({ name, description, url, tech }) => {
+    const li = el("li");
+    const head = el("div", "", "row-head");
+    head.append(el("h3", name));
+    if (url) {
+      const a = link(tech ? "GitHub" : "Visit", url);
+      a.setAttribute("aria-label", `${name} on ${tech ? "GitHub" : "the web"}`);
+      head.append(a);
+    }
+    li.append(head, el("p", description));
+    if (tech && tech.length) li.append(el("p", tech.join(", "), "tech"));
+    return li;
+  };
+  $("friendList").append(...site.friends.map(row));
+  if (!site.friends.length) $("friendList").append(el("li", "Nobody listed yet. Friends and communities will go here."));
+  $("projectList").append(...site.projects.map(row));
+
+  for (const [label, value] of Object.entries(site.setup)) {
+    const pair = el("div");
+    pair.append(el("dt", label), el("dd", value));
+    $("specs").append(pair);
+  }
+
+  for (const { name, url } of site.socials) {
+    if (!url) continue;
+    const li = el("li");
+    li.append(link(name, url));
+    $("socialList").append(li);
+  }
+
+  // Music: nothing loads or plays until the visitor presses Play.
+  if (!site.music.file) return;
+  const audio = $("audio"), play = $("play"), seek = $("seek"), volume = $("volume");
+  $("player").hidden = false;
+  $("track").textContent = site.music.title || "Untitled";
+  audio.src = site.music.file;
+  audio.volume = Number(volume.value);
+  const failed = () => { $("track").textContent = "This track couldn’t be played"; };
+
+  play.addEventListener("click", () => {
+    if (audio.paused) audio.play().catch(failed);
+    else audio.pause();
   });
-  audio.addEventListener("ended", () => { toggle.textContent = "▶"; setText("musicState", "PLAYER IDLE"); });
-
-  const enter = async (withMusic) => {
-    $("enterScreen").classList.add("leaving");
-    $("pageShell").classList.add("visible");
-    $("pageShell").setAttribute("aria-hidden", "false");
-    if (withMusic && track.file) await play();
-  };
-  $("enterButton").addEventListener("click", () => enter(true));
-  $("enterSilent").addEventListener("click", () => enter(false));
+  audio.addEventListener("play", () => { play.textContent = "Pause"; });
+  audio.addEventListener("pause", () => { play.textContent = "Play"; });
+  audio.addEventListener("error", failed);
+  audio.addEventListener("timeupdate", () => {
+    if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 100;
+  });
+  seek.addEventListener("input", () => {
+    if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration;
+  });
+  volume.addEventListener("input", () => { audio.volume = Number(volume.value); });
 })();
