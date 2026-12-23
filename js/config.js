@@ -34,8 +34,8 @@ window.PROFILE = {
   ],
 
   socials: [
-    { name: "GitHub", label: "GH", url: "https://github.com/" },
-    { name: "YouTube", label: "▶", url: "https://youtube.com/" },
+    { name: "GitHub", label: "GH", url: "https://github.com/Velen-Muse" },
+    { name: "YouTube", label: "▶", url: "https://www.youtube.com/@VelenMuse" },
     { name: "Fluxer", label: "✦", url: "https://fluxer.gg/" }
   ],
 
