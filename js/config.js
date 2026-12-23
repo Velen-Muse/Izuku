@@ -1,12 +1,12 @@
 // Edit this file to personalise your profile. Keep links as full https:// URLs.
 window.PROFILE = {
-  siteName: "YOUR BRAND",
-  displayName: "Dva.989",
-  handle: "@dva989",
+  siteName: "Izuku",
+  displayName: "Izuku",
+  handle: "@Izuku",
   role: "Developer · Linux enthusiast · Builder of things",
   bio: "Building projects, experimenting with Linux, and making the internet a little more interesting.",
   location: "Earth",
-  avatar: "assets/images/avatar-placeholder.svg",
+  avatar: "assets/images/avatar.webp",
   banner: "", // Example: "assets/images/banner.jpg"
   contactUrl: "https://github.com/",
   badges: ["Developer", "Linux Enthusiast", "Creator"],
