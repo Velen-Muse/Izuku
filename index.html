@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="A little corner of the internet.">
+  <title>Dva.989 — Profile</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="enter-screen" id="enterScreen">
+    <div class="enter-content">
+      <div class="enter-mark">✦</div>
+      <p class="eyebrow">A PERSONAL SPACE</p>
+      <h1 id="enterTitle">Welcome to my corner.</h1>
+      <p class="enter-subtitle">There's a little more beyond this screen.</p>
+      <button class="enter-button" id="enterButton">Click to enter <span>↗</span></button>
+      <button class="quiet-button" id="enterSilent">Enter without music</button>
+    </div>
+    <span class="enter-footer">MADE WITH CARE</span>
+  </div>
+
+  <main class="page-shell" id="pageShell" aria-hidden="true">
+    <header class="topbar">
+      <a class="wordmark" href="#" id="siteWordmark">✦ <span>PERSONAL SPACE</span></a>
+      <div class="topbar-right"><span class="status-dot"></span><span>somewhere on the internet</span></div>
+    </header>
+
+    <section class="hero panel">
+      <div class="cover" id="coverImage"></div>
+      <div class="profile-row">
+        <div class="avatar-wrap"><img id="avatar" src="assets/images/avatar-placeholder.svg" alt="Profile avatar"><span class="online-indicator" title="Online"></span></div>
+        <div class="profile-main">
+          <div class="name-line"><h1 id="displayName">Dva.989</h1><span class="handle" id="handle">@dva989</span></div>
+          <p class="role" id="role">Developer · Linux enthusiast · Builder of things</p>
+        </div>
+        <a class="contact-button" id="contactLink" href="https://github.com/" target="_blank" rel="noreferrer">Find me <span>↗</span></a>
+      </div>
+      <div class="hero-details">
+        <p class="bio" id="bio">Building projects, experimenting with Linux, and making the internet a little more interesting.</p>
+        <div class="badges" id="badges"></div>
+        <div class="meta-row"><span>⌁ <b id="viewCount">—</b> visits</span><span>♡ <b id="likeCount">—</b> appreciations</span><span>⌖ <b id="locationText">Earth</b></span></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="main-column">
+        <section class="panel section-panel">
+          <div class="section-heading"><div><p class="eyebrow">THE PEOPLE</p><h2>Friends & communities</h2></div><span class="section-index">01</span></div>
+          <div class="community-list" id="communities"></div>
+        </section>
+
+        <section class="panel section-panel">
+          <div class="section-heading"><div><p class="eyebrow">THE WORKBENCH</p><h2>Projects</h2></div><span class="section-index">02</span></div>
+          <div class="project-grid" id="projects"></div>
+        </section>
+
+        <section class="panel section-panel">
+          <div class="section-heading"><div><p class="eyebrow">ELSEWHERE</p><h2>Find me around</h2></div><span class="section-index">03</span></div>
+          <div class="social-list" id="socials"></div>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel section-panel setup-panel">
+          <div class="section-heading"><div><p class="eyebrow">THE HARDWARE</p><h2>My setup</h2></div><span class="section-index">04</span></div>
+          <div class="setup-list" id="setup"></div>
+          <p class="small-note">A snapshot of the tools behind the projects.</p>
+        </section>
+        <section class="panel music-panel">
+          <div class="music-art" id="musicArt"><span>♫</span></div>
+          <div class="music-info"><p class="eyebrow">CURRENTLY PLAYING</p><h3 id="trackTitle">Nothing playing</h3><p id="trackArtist">Add a track in js/config.js</p></div>
+          <div class="music-controls">
+            <button id="musicToggle" class="icon-button" aria-label="Play or pause">▶</button>
+            <span class="music-state" id="musicState">PLAYER IDLE</span>
+          </div>
+          <audio id="audioPlayer" preload="none"></audio>
+        </section>
+      </aside>
+    </section>
+    <footer class="footer"><span>© <span id="year"></span> <span id="footerName">Dva.989</span></span><span>Designed as a little corner of the internet <b>✦</b></span></footer>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
